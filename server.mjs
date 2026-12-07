@@ -892,14 +892,32 @@ function claudeProjectDir(root) {
     return hit ? path.join(base, hit) : null;
   } catch { return null; }
 }
+// Models whose native context window is 1M, with no `[1m]` suffix: Fable, Sonnet 5+, Haiku 5.5+,
+// Opus 4.7+ (Claude Code model-config docs). Older ones (Opus 4.6, Sonnet 4.6) reach 1M only via `[1m]`.
+function nativeWindow(model) {
+  const m = /claude-(opus|sonnet|haiku|fable)-(\d+)(?:-(\d+))?/.exec(String(model || '').toLowerCase());
+  if (!m) return 200000;
+  const [, family, major, minor] = m;
+  const v = Number(major) + (minor && minor.length <= 2 ? Number(minor) / 10 : 0); // `-20250514` is a date, not a minor
+  if (family === 'fable') return 1e6;
+  if (family === 'sonnet' && v >= 5) return 1e6;
+  if (family === 'haiku' && v >= 5.5) return 1e6;
+  if (family === 'opus' && v >= 4.7) return 1e6;
+  return 200000;
+}
 function contextWindowSize(model) {
   const m = String(model || '');
-  if (/\[1m\]/.test(m)) return 1e6;
-  try {
-    const s = readJson(path.join(os.homedir(), '.claude', 'settings.json'), {});
-    if (/\[1m\]/.test(String(s.model || ''))) return 1e6;
-  } catch { /* no settings */ }
-  return 200000;
+  let s = {};
+  try { s = readJson(path.join(os.homedir(), '.claude', 'settings.json'), {}) || {}; } catch { /* no settings */ }
+  let window = /\[1m\]/.test(m) || /\[1m\]/.test(String(s.model || '')) ? 1e6 : nativeWindow(m);
+  // CLAUDE_CODE_DISABLE_1M_CONTEXT in the settings' env block caps native-1M models at 200k.
+  const env = s.env || {};
+  if (/^(1|true)$/i.test(String(env.CLAUDE_CODE_DISABLE_1M_CONTEXT || ''))) window = 200000;
+  // An explicit auto-compact window (per model, or global) is where the context really ends.
+  const base = m.replace(/\[1m\]/, '');
+  const compact = Number((s.modelSettings && s.modelSettings[base] && s.modelSettings[base].autoCompactWindow) || s.autoCompactWindow);
+  if (compact > 0 && compact < window) window = compact;
+  return window;
 }
 // H#65 (30/08): the meter splits by plan version. Every assistant record carries a timestamp and
 // the usage of that call; the context in use when version k was published is the last usage
