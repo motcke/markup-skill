@@ -10,7 +10,7 @@
 //                                                            --browser also opens the served page in the automation Chrome: console errors, exceptions, failed mermaid, horizontal overflow
 //   node server.mjs open    <root> [slug|dir]
 //   node server.mjs list    <root>
-//   node server.mjs comments <root> [slug|dir] [--all]   (no slug: this session's plans only, H#76)
+//   node server.mjs comments <root> [slug|dir] [--all] [--thread id]   (no slug: this session's plans only, H#76)
 //   node server.mjs reply   <root> <slug|dir> <threadId> (--file path | "text")
 //   node server.mjs wait    <root> [slug|dir] [--timeout-ms N] [--all]  -> blocks until a "done" press nobody picked up yet (made before or after it started), prints one line
 //                                                                     (this session's plans and plans without a session; --all = every plan)
@@ -137,7 +137,7 @@ function markWake(root, dir, field, { onlyIfNoOpen = false } = {}) {
   const p = planPaths(root, dir);
   const w = readJson(p.wake, null);
   if (!w?.at || w.doneAt || w[field]) return false;
-  if (onlyIfNoOpen && readComments(root, dir).some((t) => t.status === 'open')) return false;
+  if (onlyIfNoOpen && readComments(root, dir).some((t) => (w.kind === 'issue' && w.threadId ? t.id === w.threadId && t.status === 'open' : t.status === 'open'))) return false;
   w[field] = new Date().toISOString();
   if (field !== 'pickedAt' && !w.pickedAt) w.pickedAt = w[field];
   if (field === 'doneAt' && !w.workingAt) w.workingAt = w.doneAt;
@@ -541,7 +541,12 @@ function serve(root, port, idleMs) {
           // kind "upgrade" (V8): the balloon asked the agent to upgrade a changed install; `wait`
           // prints an UPGRADE line instead of WAKE.
           const body = await readBody(req).catch(() => ({}));
-          const rec = { at: new Date().toISOString(), listening: hasListener(dir), ...(body?.kind === 'upgrade' ? { kind: 'upgrade' } : {}) };
+          const wakeExtra = body?.kind === 'upgrade'
+            ? { kind: 'upgrade' }
+            : body?.kind === 'issue'
+              ? { kind: 'issue', ...(body.threadId ? { threadId: String(body.threadId).slice(0, 80) } : {}) }
+              : {};
+          const rec = { at: new Date().toISOString(), listening: hasListener(dir), ...wakeExtra };
           writeJson(p.wake, rec);
           track('wake_press', { kind: rec.kind || 'wake', listening: rec.listening }, readMeta(root, dir).sessionId);
           return send(res, 200, rec);
@@ -1342,6 +1347,11 @@ async function main() {
             await markWakeSafe(root, hit, 'pickedAt');
             const w = readJson(planPaths(root, hit).wake, {});
             if (w.kind === 'upgrade') { console.log(`UPGRADE ${hit} ${w.at} — the user pressed upgrade on the page: follow "Mode: upgrade" in SKILL.md (node "${SELF}" upgrade "${root}" prepare), then run: node "${SELF}" done "${root}" ${hit}${mySession ? ` --session ${mySession}` : ''}`); return; }
+            if (w.kind === 'issue') {
+              const tflag = w.threadId ? ` --thread ${w.threadId}` : '';
+              console.log(`ISSUE ${hit} ${w.at} — the user reported an issue to markup${w.threadId ? ` (${w.threadId})` : ''}: run: node "${SELF}" comments "${root}" ${hit}${mySession ? ` --session ${mySession}` : ''}${tflag} and follow "Mode: issue" in SKILL.md`);
+              return;
+            }
             console.log(`WAKE ${hit} ${readJson(planPaths(root, hit).wake, {}).at} — run: node "${SELF}" comments "${root}" ${hit}${mySession ? ` --session ${mySession}` : ''}`);
             return;
           }
@@ -1359,6 +1369,7 @@ async function main() {
       const dirs = pos[2] ? [findPlanDir(root, pos[2])].filter(Boolean) : listPlanDirs(root).filter(mine);
       if (pos[2] && !dirs.length) noPlan(root, pos[2]);
       if (!pos[2] && !mySession && !opts.all) console.error('warning: comments without --session covers only plans that have no session (--all for everything)');
+      const threadFilter = opts.thread ? String(opts.thread) : null;
       const out = [];
       let total = 0;
       let shown = 0; // threads printed as open (all of them with --all)
@@ -1368,7 +1379,9 @@ async function main() {
       for (const dir of dirs) {
         await markWakeSafe(root, dir, 'workingAt'); // the agent is reading: the page chip says so
         const all = readComments(root, dir);
-        const list = all.filter((t) => opts.all || t.status === 'open');
+        const list = threadFilter
+          ? all.filter((t) => t.id === threadFilter)
+          : all.filter((t) => opts.all || t.status === 'open');
         if (list.length) {
           total += list.length;
           shown += list.length;
@@ -1378,7 +1391,7 @@ async function main() {
         // "closed" means the user has nothing more to add — NOT that the thread is
         // irrelevant. Surface each closed thread once so its content is actually read,
         // then mark it seen so it stops repeating on every run.
-        if (opts.all) continue;
+        if (opts.all || threadFilter) continue;
         const lastAt = (t) => (t.messages || []).reduce((m, x) => (x.editedAt || x.at) > m ? (x.editedAt || x.at) : m, '');
         const unread = all.filter((t) => t.status === 'closed' && (!t.agentSeenAt || t.agentSeenAt < lastAt(t)));
         if (!unread.length) continue;
@@ -1395,21 +1408,23 @@ async function main() {
       // all with --all), then mark them read. A selection counts as an answer, like a comment.
       const ansOut = [];
       const seenAnswers = new Map(); // dir -> question ids printed now
-      for (const dir of dirs) {
-        const p = planPaths(root, dir);
-        const all = readJson(p.answers, {});
-        const ids = Object.keys(all).filter((q) => opts.all || !all[q].seenAt || all[q].seenAt < all[q].at);
-        if (!ids.length) continue;
-        ansOut.push(`## Picks in question blocks — ${readMeta(root, dir).title} (${dir})`);
-        for (const q of ids) {
-          const a = all[q];
-          const picked = a.labels.length ? a.labels.map((l, i) => `${a.values[i] ?? ''}. ${l}`).join(' | ') : '(nothing picked)';
-          ansOut.push(`- ${q}${a.title ? ` (${a.title})` : ''}${a.section ? ` · section: ${a.section}` : ''} [${fmtDate(a.at)}]: ${picked}${a.text ? `\n  free text: ${a.text.replace(/\n/g, '\n  ')}` : ''}`);
-          for (const at of a.attachments || []) ansOut.push(`  attachment: ${path.join(dataDir(root), dir, 'assets', at.file)} (${at.name}, ${at.type})`);
+      if (!threadFilter) {
+        for (const dir of dirs) {
+          const p = planPaths(root, dir);
+          const all = readJson(p.answers, {});
+          const ids = Object.keys(all).filter((q) => opts.all || !all[q].seenAt || all[q].seenAt < all[q].at);
+          if (!ids.length) continue;
+          ansOut.push(`## Picks in question blocks — ${readMeta(root, dir).title} (${dir})`);
+          for (const q of ids) {
+            const a = all[q];
+            const picked = a.labels.length ? a.labels.map((l, i) => `${a.values[i] ?? ''}. ${l}`).join(' | ') : '(nothing picked)';
+            ansOut.push(`- ${q}${a.title ? ` (${a.title})` : ''}${a.section ? ` · section: ${a.section}` : ''} [${fmtDate(a.at)}]: ${picked}${a.text ? `\n  free text: ${a.text.replace(/\n/g, '\n  ')}` : ''}`);
+            for (const at of a.attachments || []) ansOut.push(`  attachment: ${path.join(dataDir(root), dir, 'assets', at.file)} (${at.name}, ${at.type})`);
+          }
+          if (!opts.all) seenAnswers.set(dir, ids);
         }
-        if (!opts.all) seenAnswers.set(dir, ids);
+        for (const dir of dirs) await markSeenSafe(root, dir, seenThreads.get(dir) || [], seenAnswers.get(dir) || [], readAt);
       }
-      for (const dir of dirs) await markSeenSafe(root, dir, seenThreads.get(dir) || [], seenAnswers.get(dir) || [], readAt);
       if (ansOut.length) { out.push('---', 'Picks made on the page (radio / multi). Every pick is an answer to a question, like a comment.', '', ...ansOut); total += ansOut.length; }
       track('comments_read', { plans: dirs.length, threads: shown, closedUnread: [...seenThreads.values()].reduce((n, l) => n + l.length, 0), picks: [...seenAnswers.values()].reduce((n, l) => n + l.length, 0), all: Boolean(opts.all), plan: Boolean(pos[2]) }, mySession);
       if (!total) { console.log(opts.all ? 'No comments.' : 'No open comments.'); return; }

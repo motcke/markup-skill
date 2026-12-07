@@ -17,7 +17,7 @@
     kCell: 'תא', kRow: 'שורה', kTable: 'טבלה', kItem: 'פריט', kPara: 'פסקה', kHeading: 'כותרת', kCode: 'קטע קוד', kFigure: 'איור', kQuote: 'ציטוט', kDetails: 'פרטים', kSection: 'מקטע', kKpi: 'מדד', kCard: 'כרטיס', kCallout: 'הדגשה', kDiagram: 'תרשים', kChart: 'גרף', kBlock: 'בלוק',
     commentBtn: 'הערה', tipText: 'סמן טקסט או לחץ קליק ימני על כל דבר בדף כדי להעיר. עם טקסט מסומן אפשר גם ללחוץ C.', tipTouch: 'סמן טקסט כדי להעיר עליו.', tipClose: 'הבנתי',
     backCurrent: 'לגרסה הנוכחית', countTitle: (w, o) => `${w} ממתינות לך · ${o} ממתינות לסוכן`,
-    astCopyCmd: 'העתק פקודה לסוכן', wakeSaved: 'נשמר. הדבק את הפקודה בסשן של הסוכן', nudgeGoCopy: 'לא, העתק את הפקודה',
+    astCopyCmd: 'העתק פקודה לסוכן', wakeSaved: 'נשמר. הדבק את הפקודה בסשן של הסוכן', nudgeGoCopy: 'בסדר, העתק את הפקודה',
     confirmDel: 'למחוק את ההערה לצמיתות?', top: 'ראש הדף', writeHere: 'כתוב הערה או שאלה…', writeReply: 'תגובה…', on: 'על',
     statusOpen: 'ממתין לסוכן', statusWaiting: 'ממתין לי', statusClosed: 'סגור', level: 'הורה',
     edit: 'ערוך', edited: 'נערך', save: 'שמור', statusTitle: 'שינוי סטטוס ההערה',
@@ -38,7 +38,7 @@
     astWakeTitle: 'מסמן שסיימת להעיר ולענות; הסוכן שמאזין לדף מתעורר וקורא הכל', astNoneTitle: 'אף סוכן לא מאזין לדף הזה. הכפתור שומר את הקריאה ומעתיק פקודה; הדבק אותה בסשן של הסוכן',
     themeDark: 'מצב כהה', themeLight: 'מצב בהיר', astCopy: 'העתק פקודה', astCopied: 'הועתק, הדבק לסוכן', astNotif: 'הדף מחכה לסוכן', ctxVersion: 'גרסה', ctxSinceLast: 'מאז הגרסה האחרונה', ctxReset: 'ההקשר קטן (compaction)', ctxGrowth: 'גדל', ctxLeft: 'נשאר', ctxTotal: 'בשימוש',
     nudgeTitle: 'שכחת לשלוח לסוכן?', nudgeOne: 'השארת הערה אחת ועוד לא שלחת אותה לסוכן.', nudgeMany: 'הערות ועוד לא שלחת אותן לסוכן.', nudgeLeft: 'השארת',
-    nudgeWhy: 'עד שתשלח, הסוכן לא יודע שיש לו עבודה.', nudgeAsk: 'יש לך עוד משהו לכתוב?', nudgeGo: 'לא, תעיר את הסוכן', nudgeLater: 'כן, אני עוד כותב',
+    nudgeWhy: 'עד שתשלח, הסוכן לא יודע שיש לו עבודה.', nudgeAsk: 'יש לך עוד משהו לכתוב?', nudgeGo: 'בסדר, תעיר את הסוכן', nudgeLater: 'חכה, אני עוד כותב',
     astUnanswered: 'שאלות לא נענו', astSendAnyway: 'שלח בכל זאת', astKeep: 'המשך לענות', cancel: 'בטל',
     qCount: 'שאלות', qNext: 'הבא', qPrev: 'הקודם', qNextTitle: 'לשאלה הבאה שלא נענתה (Enter)', qOf: 'מתוך', qKeys: 'מספר בוחר אפשרות, Enter לשאלה הבאה',
     qCat: 'שאלות לגבי', qDone: 'נענו',
@@ -50,7 +50,7 @@
     updFailed: 'השדרוג נכשל:', updSent: 'נשלח לסוכן. המצב שלו מופיע בסרגל העליון.', updNobody: 'אין סוכן מאזין. הפקודה הועתקה, הדבק אותה בסשן:', updCopied: 'הועתק',
     reportToc: 'דיווח על תקלה או רעיון ל-markup', reportTitle: 'דיווח ל-markup', reportDraft: 'דיווח חדש',
     reportHere: 'מה קרה ומה ציפית שיקרה, או מה היית רוצה שיתווסף…', reportType: 'סוג הדיווח',
-    reportNote: 'הסוכן ינסח מזה issue ב-GitHub, יציג לך כאן טיוטה ויפתח אותו רק אחרי שתאשר. אחרי השליחה העבר אותו לסוכן בכפתור שבסרגל העליון.',
+    reportNote: 'הסוכן ינסח מזה issue ב-GitHub, יציג לך כאן טיוטה ויפתח אותו רק אחרי שתאשר. השליחה מעירה את הסוכן מיד.',
     reportGh: 'פתח ישירות ב-GitHub', reportGhTitle: 'פותח את טופס ה-issue ב-GitHub עם מה שכתבת, בלי הסוכן', reportGeneral: 'דיווח כללי ל-markup, לא על מקום מסוים בדף',
     reportKind: 'דיווח ל-markup (GitHub issue)', reportFiled: 'נפתח ב-GitHub', t_bug: 'באג', t_feature: 'שדרוג', t_question: 'שאלה', t_other: 'אחר',
     help: 'עזרה', helpTitle: 'איך עובדים עם הדף',
@@ -73,7 +73,7 @@
     kCell: 'cell', kRow: 'row', kTable: 'table', kItem: 'item', kPara: 'paragraph', kHeading: 'heading', kCode: 'code block', kFigure: 'figure', kQuote: 'quote', kDetails: 'details', kSection: 'section', kKpi: 'KPI', kCard: 'card', kCallout: 'note', kDiagram: 'diagram', kChart: 'chart', kBlock: 'block',
     commentBtn: 'Comment', tipText: 'Select text or right-click anything on the page to comment. With text selected, C works too.', tipTouch: 'Select text to comment on it.', tipClose: 'Got it',
     backCurrent: 'Go to the current version', countTitle: (w, o) => `${w} waiting for you · ${o} waiting for the agent`,
-    astCopyCmd: 'Copy command for the agent', wakeSaved: 'Saved. Paste the command into the agent\'s session', nudgeGoCopy: 'No, copy the command',
+    astCopyCmd: 'Copy command for the agent', wakeSaved: 'Saved. Paste the command into the agent\'s session', nudgeGoCopy: 'Okay, copy the command',
     confirmDel: 'Delete this comment permanently?', top: 'Top of page', writeHere: 'Write a comment or question…', writeReply: 'Reply…', on: 'on',
     statusOpen: 'Waiting for agent', statusWaiting: 'Waiting for me', statusClosed: 'Closed', level: 'parent',
     edit: 'Edit', edited: 'edited', save: 'Save', statusTitle: 'Change thread status',
@@ -93,7 +93,7 @@
     astNone: 'No agent listening', astNoneShort: 'No agent', astListenShort: 'Listening', astSeen: 'last seen', astSince: 'listening since', astBusy: 'Agent is busy', astQueue: 'Queue for the agent', astBusyTitle: 'The agent is mid-turn; a press is queued and delivered when the turn ends', astWake: 'Wake the agent',
     astWakeTitle: 'Marks that you finished commenting; the agent listening to this page wakes up and reads everything', astNoneTitle: 'No agent is listening to this page. The button saves your call and copies a command; paste it into the agent\'s session',
     nudgeTitle: 'Forgot to send it to the agent?', nudgeOne: 'You left a comment and haven\'t sent it to the agent yet.', nudgeMany: 'comments and haven\'t sent them to the agent yet.', nudgeLeft: 'You left',
-    nudgeWhy: 'Until you send, the agent doesn\'t know there is work waiting.', nudgeAsk: 'Anything else to write?', nudgeGo: 'No, wake the agent', nudgeLater: 'Yes, still writing',
+    nudgeWhy: 'Until you send, the agent doesn\'t know there is work waiting.', nudgeAsk: 'Anything else to write?', nudgeGo: 'Okay, wake the agent', nudgeLater: 'Wait, still writing',
     astUnanswered: 'questions unanswered', astSendAnyway: 'Send anyway', astKeep: 'Keep answering', cancel: 'Cancel',
     themeDark: 'Dark mode', themeLight: 'Light mode', astCopy: 'Copy command', astCopied: 'Copied, paste it to the agent', astNotif: 'The page is waiting for the agent', ctxVersion: 'version', ctxSinceLast: 'since the last version', ctxReset: 'context shrank (compaction)', ctxGrowth: 'grew', ctxLeft: 'left', ctxTotal: 'in use',
     qCount: 'Questions', qNext: 'Next', qPrev: 'Previous', qNextTitle: 'To the next unanswered question (Enter)', qOf: 'of', qKeys: 'digit picks an option, Enter moves on',
@@ -106,7 +106,7 @@
     updFailed: 'Upgrade failed:', updSent: 'Sent to the agent. Its status is in the top bar.', updNobody: 'No agent is listening. The command was copied, paste it into the session:', updCopied: 'Copied',
     reportToc: 'Report a bug or idea to markup', reportTitle: 'Report to markup', reportDraft: 'New report',
     reportHere: 'What happened and what you expected, or what you would like added…', reportType: 'Report type',
-    reportNote: 'The agent turns this into a GitHub issue, shows you the draft here, and files it only after you approve. After sending, hand it to the agent with the button in the top bar.',
+    reportNote: 'The agent turns this into a GitHub issue, shows you the draft here, and files it only after you approve. Sending wakes the agent right away.',
     reportGh: 'Open on GitHub directly', reportGhTitle: 'Opens the GitHub issue form with what you wrote, without the agent', reportGeneral: 'A general report to markup, not about a place on the page',
     reportKind: 'Report to markup (GitHub issue)', reportFiled: 'Filed on GitHub', t_bug: 'Bug', t_feature: 'Feature', t_question: 'Question', t_other: 'Other',
     help: 'Help', helpTitle: 'How this page works',
@@ -925,8 +925,9 @@
   ['scroll', 'wheel', 'keydown', 'input'].forEach((ev) => document.addEventListener(ev, markActive, { capture: true, passive: true }));
   function pendingUserComments() {
     const w = state.wake;
-    const lastCall = w?.at && !w.cancelled ? new Date(w.at).getTime() : 0;
+    const lastCall = w?.at && !w.cancelled && w.kind !== 'issue' ? new Date(w.at).getTime() : 0;
     return (state.comments || []).map((t) => {
+      if (t.kind === 'issue') return 0;
       const m = t.messages?.[t.messages.length - 1];
       return t.status === 'open' && m?.role === 'user' ? new Date(m.at || 0).getTime() : 0;
     }).filter((at) => at > lastCall);
@@ -958,11 +959,11 @@
     nudgeEl.hidden = false;
   }
   function pressWake() { if (astConfirm || !unansweredCount()) return sendWake(); astConfirm = true; renderWake(); }
-  async function sendWake() {
-    astAct.disabled = true;
-    try { state.wake = await api('/wake', { method: 'POST', body: JSON.stringify({ at: new Date().toISOString() }) }); }
-    catch { astTxt.textContent = T.wakeFailed; astTxt.hidden = false; }
-    astAct.disabled = false;
+  async function sendWake(extra) {
+    if (astAct) astAct.disabled = true;
+    try { state.wake = await api('/wake', { method: 'POST', body: JSON.stringify({ at: new Date().toISOString(), ...(extra || {}) }) }); }
+    catch { if (astTxt) { astTxt.textContent = T.wakeFailed; astTxt.hidden = false; } }
+    if (astAct) astAct.disabled = false;
     astConfirm = false;
     renderWake();
     if (!state.listening) { copyWakeCmd(); notifyNobody(); } // H#68: no Monitor on the other side — hand the user the command
@@ -2175,8 +2176,10 @@
       const ta = $('.reply-box textarea', card); const text = ta.value.trim();
       const attachments = replyFiles.get(id) || [];
       if (!text && !attachments.length) return;
+      const isIssue = state.comments.find((t) => t.id === id)?.kind === 'issue';
       const sent = await sendOnce(`reply:${id}`, btn, () => api(`/comments/${id}/messages`, { method: 'POST', body: JSON.stringify({ role: 'user', text, attachments }) }), () => { replyFiles.delete(id); saveReplyFiles(id); setReplyDraft(id, ''); });
       await poll(true);
+      if (sent && isIssue) await sendWake({ kind: 'issue', threadId: id });
       // the new message is the last one: bring it into view inside its card (a compact card scrolls,
       // and it stayed at the top with the new message hidden below)
       if (sent) $$(`.thread[data-id="${CSS.escape(id)}"]`).forEach((c) => { const body = $('.thread-body', c); if (body && body.scrollHeight > body.clientHeight) body.scrollTop = body.scrollHeight; else $$('.msg', c).pop()?.scrollIntoView({ block: 'nearest' }); });
@@ -2522,13 +2525,18 @@
     const text = $('#composeText').value.trim();
     if ((!text && !composeFiles.length) || !pending) return;
     const anchor = pending.anchor;
-    const report = pending.kind === 'issue' ? { kind: 'issue', issueType: pending.itype || 'bug', ua: navigator.userAgent } : {};
-    const sent = await sendOnce('compose', $('[data-act="send"]', compose), () => api('/comments', { method: 'POST', body: JSON.stringify({ text, anchor, version: P.version, attachments: composeFiles, ...report }) }));
+    const isIssue = pending.kind === 'issue';
+    const report = isIssue ? { kind: 'issue', issueType: pending.itype || 'bug', ua: navigator.userAgent } : {};
+    let created = null;
+    const sent = await sendOnce('compose', $('[data-act="send"]', compose), async () => {
+      created = await api('/comments', { method: 'POST', body: JSON.stringify({ text, anchor, version: P.version, attachments: composeFiles, ...report }) });
+    });
     if (!sent) return;
     discardComposeDraft();
     hideCompose();
     window.getSelection()?.removeAllRanges();
     await poll(true);
+    if (isIssue) await sendWake({ kind: 'issue', threadId: created?.id });
   }
   // Compose card header: the same controls as a thread card. "−" hides the card and keeps the
   // draft (listed under "טיוטות"), ▢ maximizes to 80% of the content area, ▾ folds to the header,
